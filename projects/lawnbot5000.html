@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LawnBot5000 — Anup Diwakar</title>
+<meta name="description" content="Arduino firmware for a remote-controlled lawnmower with a latching kill switch.">
+<link rel="icon" href="../assets/agd-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="../style/style.css" rel="stylesheet">
+<script>
+(function() {
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html#top" aria-label="Anup Diwakar, home">
+      <span class="brand-mark"><span class="bracket">&lt;</span>AGD<span class="bracket">/&gt;</span></span>
+      <span class="brand-name">Anup Diwakar</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="section project">
+    <div class="wrap">
+      <p class="project-back"><a href="../index.html#projects">&larr; All projects</a></p>
+      <h1 class="project-title">LawnBot5000</h1>
+      <p class="project-lead">Older work, finished in January 2017. Arduino firmware for a remote-controlled lawnmower.</p>
+      <ul class="card-tags">
+        <li>Arduino</li><li>C++</li><li>PWM</li>
+      </ul>
+      <p class="card-links"><a href="https://github.com/anup98/LawnBot5000" rel="noopener">Source on GitHub</a></p>
+
+      <h2>What it does</h2>
+      <p>Two sticks on a radio controller drive two motors, one per side, so the mower steers like a tank. A third relay is the failsafe.</p>
+
+      <h2>How it works</h2>
+      <ul class="project-list"><li>The receiver sends each stick position as a pulse. The Arduino measures its width and subtracts the resting value.</li><li>Within 30 microseconds of the middle counts as no input, so the mower does not creep.</li><li>Past that, a relay picks forward or reverse and the distance from the middle sets the motor speed with PWM.</li></ul>
+
+      <h2>Key decision</h2>
+      <p>Pulling the left stick past its normal range trips the <strong>kill switch</strong>. Both motors go to zero and stay there until the Arduino is reset. Losing the signal on that stick trips it too: a missing pulse reads as zero, which is far below the limit.</p>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="year"></span> Anup Diwakar. Built with HTML, CSS, and JavaScript.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

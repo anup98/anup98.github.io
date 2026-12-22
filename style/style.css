@@ -325,6 +325,44 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
   margin: 24px 0 0;
 }
 
+.projects-group { font-size: 1.15rem; font-weight: 700; margin: 48px 0 12px; }
+.section-title + .projects-group { margin-top: 0; }
+h4.card-title { margin-top: 0; line-height: 1.2; }
+.card-shot {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 18px;
+  background: #0f141a;
+}
+.card-shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.card-year { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--text-muted); margin-left: 6px; }
+.card-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; font-size: 14px; font-weight: 500; }
+
+/* ---------- Project pages ---------- */
+.project-back { margin: 0 0 20px; font-size: 14px; }
+.project-title { font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -0.02em; }
+.project-lead { font-size: 1.1rem; color: var(--text-muted); margin: 12px 0 20px; }
+.project h2 { font-size: 1.25rem; margin: 44px 0 12px; }
+.project h2 ~ p, .project-list li { color: var(--text-muted); }
+.project strong { color: var(--text); }
+.project-list li { position: relative; padding-left: 20px; margin-bottom: 10px; }
+.project-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.shot { margin: 24px 0; }
+.shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+.shot figcaption { color: var(--text-muted); font-size: 13.5px; margin-top: 8px; }
+.shot-phone { max-width: 320px; }
+
 /* ---------- Skills ---------- */
 .skills-grid {
   display: grid;
