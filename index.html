@@ -122,11 +122,12 @@
   <section id="projects" class="section">
     <div class="wrap">
       <h2 class="section-title"><span class="bracket">&lt;</span>Projects<span class="bracket">/&gt;</span></h2>
+      <h3 class="projects-group">Professional work</h3>
       <p class="section-note">Selected systems from my work in financial technology infrastructure, spanning platform architecture, shared libraries, and real&#8209;time data processing.</p>
 
       <div class="cards">
         <article class="card">
-          <h3 class="card-title">Multi-Asset Trading &amp; Position Platform</h3>
+          <h4 class="card-title">Multi-Asset Trading &amp; Position Platform</h4>
           <p class="card-body">
             Greenfield platform covering Non&#8209;Agency, Agency, Credit, Municipal, and Whole Loan asset classes,
             built to replace legacy infrastructure with event&#8209;driven microservices. Owns the core domain
@@ -140,7 +141,7 @@
         </article>
 
         <article class="card">
-          <h3 class="card-title">Real-Time Risk &amp; Reconciliation Engine</h3>
+          <h4 class="card-title">Real-Time Risk &amp; Reconciliation Engine</h4>
           <p class="card-body">
             Distributed services on Kafka, Redis, Ignite, and Angular for real&#8209;time data ingestion,
             reconciliation, and risk calculation. Designed the caching and data grid layer across Redis, Coherence,
@@ -153,7 +154,7 @@
         </article>
 
         <article class="card">
-          <h3 class="card-title">Cross-Asset Standardization Libraries</h3>
+          <h4 class="card-title">Cross-Asset Standardization Libraries</h4>
           <p class="card-body">
             Shared libraries used by teams across other asset classes to build their own systems on the same
             foundation, plus the platform APIs those teams integrate with. Also owns the client pricing system,
@@ -166,6 +167,58 @@
       </div>
 
       <p class="section-note projects-footnote">Elsewhere: retired legacy CI/CD and deployment tooling across three migrations, and cut Bloomberg BPIPE and Yield Book costs by reworking how the platform requests market data.</p>
+
+      <h3 class="projects-group">Personal projects</h3>
+      <p class="section-note">Things I build and run at home. Screenshots use sample data where the real data is personal.</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-shot"><img src="assets/projects/guitar-practice/sheet.webp" alt="A chord sheet following its backing track, with the current chord drawn large beside it" width="1600" height="1000" loading="lazy"></div>
+          <h4 class="card-title">Guitar Practice</h4>
+          <p class="card-body">A practice page made to be read from the couch and run from a keyboard. It splits any recording into the band without the guitar and the guitar alone, then keeps the chord sheet or tab in step with the music.</p>
+          <ul class="card-tags">
+            <li>Python</li><li>Demucs</li><li>JavaScript</li><li>nginx</li><li>NixOS</li>
+          </ul>
+          <p class="card-links"><a href="projects/guitar-practice.html">Read the Guitar Practice walkthrough</a><a href="https://github.com/anup98/guitar-practice" rel="noopener">Guitar Practice on GitHub</a></p>
+        </article>
+
+        <article class="card">
+          <div class="card-shot"><img src="assets/projects/trackarr/list.webp" alt="The TV list with progress bars, what is up next and what is coming up" width="1600" height="1000" loading="lazy"></div>
+          <h4 class="card-title">Trackarr</h4>
+          <p class="card-body">A watch tracker for anime, TV and films. It follows Jellyfin progress, shows what Sonarr and Radarr have on disk, and runs on Node and SQLite with no other dependencies.</p>
+          <ul class="card-tags">
+            <li>Node.js</li><li>SQLite</li><li>JavaScript</li><li>REST</li>
+          </ul>
+          <p class="card-links"><a href="projects/trackarr.html">Read the Trackarr walkthrough</a><a href="https://github.com/anup98/trackarr" rel="noopener">Trackarr on GitHub</a></p>
+        </article>
+
+        <article class="card">
+          <div class="card-shot"><img src="assets/projects/kitchen/recipes.webp" alt="The dinner builder combining a protein, two vegetables, a sauce and a carb into one recipe" width="1600" height="1000" loading="lazy"></div>
+          <h4 class="card-title">Kitchen</h4>
+          <p class="card-body">Shopping list, pantry and recipes in one app that keeps working without a connection. Edits are saved on the phone first and synced later, one row at a time, so two people can change the same list. The dinner builder merges separate recipes into one set of steps in cooking order.</p>
+          <ul class="card-tags">
+            <li>SvelteKit</li><li>TypeScript</li><li>SQLite</li><li>IndexedDB</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-shot"><img src="assets/projects/backtesting/equity.webp" alt="Backtest chart of five ETF strategies against buying and holding SPY over one year" width="1388" height="667" loading="lazy"></div>
+          <h4 class="card-title">Backtesting Research</h4>
+          <p class="card-body">A research workspace that tests simple rules against history: ETF, stock and crypto strategies. Every strategy is measured against a plain benchmark after costs. It is simulation and paper tracking only, and places no orders.</p>
+          <ul class="card-tags">
+            <li>Python</li><li>pandas</li><li>Backtesting</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="projects-group">Older work</h3>
+      <div class="cards">
+        <article class="card">
+          <h4 class="card-title">LawnBot5000 <span class="card-year">2017</span></h4>
+          <p class="card-body">Arduino firmware for a remote-controlled lawnmower: two sticks, two drive motors and a kill switch that stays off until reset.</p>
+          <p class="card-links"><a href="projects/lawnbot5000.html">Read the LawnBot5000 walkthrough</a><a href="https://github.com/anup98/LawnBot5000" rel="noopener">LawnBot5000 on GitHub</a></p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -204,6 +257,14 @@
         <div class="skill-group">
           <h3>Domain</h3>
           <p>Fixed income and securitized products, trade lifecycle, positions and PnL, client pricing, RFQ, BWIC and OWIC</p>
+        </div>
+        <div class="skill-group">
+          <h3>AI Tooling (personal projects)</h3>
+          <p>AI coding agents, self-hosted LLMs with llama.cpp, model evaluation, agent sandboxing</p>
+        </div>
+        <div class="skill-group">
+          <h3>Home Lab (personal projects)</h3>
+          <p>Linux, NixOS, infrastructure as code, Docker, SQLite, offline&#8209;first web apps, VPN and network access control</p>
         </div>
       </div>
     </div>

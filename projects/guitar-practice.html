@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitar Practice — Anup Diwakar</title>
+<meta name="description" content="A guitar practice page for a TV: chord sheets, tabs and backing tracks that stay in step with the recording.">
+<link rel="icon" href="../assets/agd-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="../style/style.css" rel="stylesheet">
+<script>
+(function() {
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html#top" aria-label="Anup Diwakar, home">
+      <span class="brand-mark"><span class="bracket">&lt;</span>AGD<span class="bracket">/&gt;</span></span>
+      <span class="brand-name">Anup Diwakar</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="section project">
+    <div class="wrap">
+      <p class="project-back"><a href="../index.html#projects">&larr; All projects</a></p>
+      <h1 class="project-title">Guitar Practice</h1>
+      <p class="project-lead">A practice page for learning guitar, made to be read from the couch on a TV and driven by a keyboard or a page-turner pedal.</p>
+      <ul class="card-tags">
+        <li>Python</li><li>Demucs</li><li>Chordino</li><li>alphaTab</li><li>JavaScript</li><li>nginx</li><li>NixOS</li>
+      </ul>
+      <p class="card-links"><a href="https://github.com/anup98/guitar-practice" rel="noopener">Source on GitHub</a></p>
+
+      <h2>What it does</h2>
+      <p>Add a song and the page gives you something to play along with: the band with the guitar taken out, a chord sheet that scrolls with the singing, and finger diagrams for every chord. The home screen starts with foundations, then lists songs whose chords you already know first.</p>
+      <figure class="shot"><img src="../assets/projects/guitar-practice/home.webp" alt="Home screen with chords learned, a practice streak and a list of songs marked easy or hard" width="1600" height="1000" loading="lazy"><figcaption>The home screen. The songs here are traditional ones, with a sample practice log.</figcaption></figure>
+
+      <h2>Following the recording</h2>
+      <p>The hard part is knowing where in the song you are. Detected chords alone put 51% of lines within 5 seconds of when they are sung, measured on five songs. Adding synced lyrics raised that to 94%, even with half of the lyric lines held back. If the sheet still runs ahead or behind, one key pins the current line.</p>
+      <figure class="shot"><img src="../assets/projects/guitar-practice/sheet.webp" alt="A chord sheet with the current line highlighted and the current chord drawn large" width="1600" height="1000" loading="lazy"><figcaption>The lit line follows the track. The rail shows the chord being played and the one after it.</figcaption></figure>
+      <p>Tabs work the same way: the notes in the tab are lined up with the chords heard in the recording, so the cursor can follow a real performance instead of a metronome.</p>
+      <figure class="shot"><img src="../assets/projects/guitar-practice/tab.webp" alt="Guitar tablature with chord shapes beside it" width="1600" height="1000" loading="lazy"><figcaption>A tab with its chord shapes, on the same transport bar.</figcaption></figure>
+
+      <h2>How it works</h2>
+      <ul class="project-list"><li><strong>nginx</strong> serves one HTML page and the song folders. The page saves through WebDAV, allowed only into a few paths, and nothing can be deleted through it.</li><li>A <strong>systemd path unit</strong> watches an inbox. A new recording is decoded, split by Demucs, and its chords are detected by Chordino.</li><li>A small <strong>Python service</strong> fetches chord sheets from a fixed list of sites.</li><li>A song is a folder of plain files, so there is no database to look after.</li></ul>
+
+      <h2>Key decisions</h2>
+      <ul class="project-list"><li><strong>Every control has a key.</strong> The help overlay reads the keys off the buttons, so the list follows the page.</li><li><strong>Every source plays at the same level.</strong> Loudness is measured once when a song is split, so switching from the full song to the guitar alone does not jump in volume.</li><li><strong>Difficulty is calculated.</strong> A chord scores points for fingers, stretch and barres, and a song scores its hardest chord plus how many chords it has and how fast they change.</li></ul>
+      <figure class="shot"><img src="../assets/projects/guitar-practice/keys.webp" alt="Overlay listing every keyboard shortcut on the song screen" width="1600" height="1000" loading="lazy"><figcaption>Press ? on any screen to see its keys.</figcaption></figure>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="year"></span> Anup Diwakar. Built with HTML, CSS, and JavaScript.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
